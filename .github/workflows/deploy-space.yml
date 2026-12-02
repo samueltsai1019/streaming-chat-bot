@@ -1,0 +1,30 @@
+name: Deploy to Hugging Face Space
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install huggingface_hub
+      - name: Upload repo files to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          from huggingface_hub import upload_folder
+
+          upload_folder(
+              repo_id="samueltsai1019/streaming-chat-bot",
+              repo_type="space",
+              folder_path=".",
+              ignore_patterns=[".git*", ".venv*", "__pycache__*", ".DS_Store"],
+          )
+          print("已同步到 Space")
+          PY

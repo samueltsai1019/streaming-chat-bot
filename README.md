@@ -29,3 +29,4 @@ python chatbot.py
 | `LLM_API_KEY` | API 金鑰 | 無 |
 | `LLM_BASE_URL` | OpenAI 相容端點 | `https://api.deepseek.com/v1` |
 | `LLM_MODEL` | 模型名稱 | `deepseek-chat` |
+| `LLM_TOKEN_BUDGET` | 每次上線會話的 token 用量上限（超出後友善提示，休眠重啟後重置） | `100000` |

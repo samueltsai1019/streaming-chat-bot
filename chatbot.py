@@ -17,8 +17,18 @@ client = OpenAI(
 )
 MODEL = os.getenv("LLM_MODEL", "deepseek-chat")
 
+# 用量防護：每次 Space 被喚醒期間的 token 預算（冷啟動會重置），
+# 防止單一路人無限刷對話燒額度；可透過環境變數調整
+TOKEN_BUDGET = int(os.getenv("LLM_TOKEN_BUDGET", "100000"))
+tokens_used = 0  # 本次執行會話的累計 token 數
+
 def predict(message, history):
     # history 是 OpenAI 格式：[{"role": ..., "content": ...}, ...]
+    global tokens_used
+    if tokens_used >= TOKEN_BUDGET:
+        yield {"role": "assistant", "content":
+               "本次上線的免費額度已用完，Space 休眠後再喚醒會重置，請稍後再來 🙂"}
+        return
     messages = [{"role": m["role"], "content": m["content"]} for m in history]
     messages.append({"role": "user", "content": message})
     reply = {"role": "assistant", "content": ""}
@@ -26,7 +36,10 @@ def predict(message, history):
         model=MODEL,
         messages=messages,
         stream=True,          # 開啟串流輸出
+        stream_options={"include_usage": True},  # 最後一個 chunk 會帶實際 token 用量
     ):
+        if chunk.usage:       # 計入實際用量（這個 chunk 的 choices 是空的）
+            tokens_used += chunk.usage.total_tokens
         if not chunk.choices:   # 有些服務最後會回一個 choices 為空的 chunk
             continue
         reply["content"] += chunk.choices[0].delta.content or ""

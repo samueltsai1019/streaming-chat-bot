@@ -32,7 +32,7 @@ def predict(message, history):
         reply["content"] += chunk.choices[0].delta.content or ""
         yield reply             # 每收到一段就重新整理頁面
 
-demo = gr.ChatInterface(predict, title="我的第一個 AI 應用")
+demo = gr.ChatInterface(predict, title="串流聊天 Bot")
 # 本機執行時開 share 拿临时公網連結；
 # 部署到 Hugging Face Spaces 時平台會設 SPACE_ID，屆時不需要（也不該）再打隧道
 ON_SPACES = bool(os.getenv("SPACE_ID"))

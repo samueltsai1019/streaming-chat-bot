@@ -1,5 +1,5 @@
 ---
-title: 我的第一個 AI 應用
+title: 串流聊天 Bot
 emoji: 🤖
 colorFrom: blue
 colorTo: purple
@@ -8,7 +8,7 @@ app_file: chatbot.py
 pinned: false
 ---
 
-# AI 課程第一講作業：可分享連結的串流聊天 Bot
+# 可分享連結的串流聊天 Bot
 
 Gradio 聊天介面，串流回覆，模型端走任何 OpenAI 相容 API（預設 DeepSeek，可透過環境變數切換）。
 

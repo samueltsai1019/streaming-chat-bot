@@ -49,4 +49,6 @@ demo = gr.ChatInterface(predict, title="串流聊天 Bot")
 # 本機執行時開 share 拿临时公網連結；
 # 部署到 Hugging Face Spaces 時平台會設 SPACE_ID，屆時不需要（也不該）再打隧道
 ON_SPACES = bool(os.getenv("SPACE_ID"))
-demo.launch(share=not ON_SPACES)
+# ZeroCPU 映像檔跑 SSR 的 Node 代理會被健康檢查停掉（RUNTIME_ERROR），
+# 在 Spaces 上關掉 SSR，讓 Python 直接監聽 7860；本機維持預設自動
+demo.launch(share=not ON_SPACES, ssr_mode=(False if ON_SPACES else None))
